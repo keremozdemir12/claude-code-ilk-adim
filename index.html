@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claude Code'a ilk adım</title>
+<meta name="description" content="Kod bilmeden Claude Code: kurulum, izinler ve ilk deneyebileceğin 5 prompt.">
+<meta property="og:title" content="Claude Code'a ilk adım">
+<meta property="og:description" content="Terminalsiz kurulum ve ilk 5 deneme. Kerem Özdemir">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keremozdemir12.github.io/claude-code-ilk-adim/">
+<meta name="theme-color" content="#F2E8D5">
+<meta name="color-scheme" content="light">
+<style>
+@font-face { font-family: "Young Serif"; src: url("YoungSerif.ttf") format("truetype"); font-display: swap; }
+:root {
+  --bg: #F2E8D5; --card: #FBF6EC; --fg: #14213D; --soft: rgba(20,33,61,.68); --faint: rgba(20,33,61,.12);
+  --red: #C8102E; --navy: #14213D; --cream: #F2E8D5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+       -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 16px calc(48px + env(safe-area-inset-bottom)); }
+h1, h2, .serif { font-family: "Young Serif", Georgia, serif; font-weight: 400; font-feature-settings: "lnum" 1; }
+header { padding: 44px 0 26px; }
+.kicker { font-family: "Young Serif", serif; color: var(--red); font-size: 16px; letter-spacing: .02em; }
+h1 { font-size: clamp(36px, 10vw, 52px); line-height: 1.04; letter-spacing: -.02em; margin: 8px 0 14px; }
+header p { color: var(--soft); font-size: 17px; }
+header p + p { margin-top: 10px; }
+.tool { background: var(--card); border: 1px solid var(--faint); border-radius: 20px; padding: 20px 18px 18px; margin-top: 12px; }
+.tool .n { font-family: "Young Serif", serif; color: var(--red); font-size: 15px; }
+h2 { font-size: 26px; line-height: 1.15; letter-spacing: -.01em; margin: 2px 0 2px; }
+.tool p { margin: 10px 0 0; }
+.prompt { margin-top: 14px; padding: 16px 16px 14px; border-radius: 16px; background: var(--navy); color: var(--cream); font-size: 16px; line-height: 1.55; }
+.prompt mark { background: rgba(242,232,213,.16); color: var(--cream); border-radius: 4px; padding: 0 .2em; }
+.try { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: var(--bg); font-size: 15.5px; }
+.try b { font-weight: 650; display: block; font-size: 13px; letter-spacing: .03em; color: var(--soft); margin-bottom: 2px; }
+.try ul { margin: 4px 0 0 18px; }
+.try li + li { margin-top: 4px; }
+.btns { display: flex; gap: 8px; margin-top: 14px; }
+.btn { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 18px; border-radius: 14px;
+       background: var(--navy); color: var(--cream); font: 600 16.5px/1.2 -apple-system, BlinkMacSystemFont, sans-serif;
+       text-decoration: none; border: 0; cursor: pointer; transition: transform 100ms ease-out, opacity 100ms ease-out; }
+.btn.ghost { flex: 0 0 auto; background: transparent; color: var(--navy); border: 1.5px solid var(--faint); }
+.btn:active { transform: scale(.97); opacity: .9; }
+.btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+footer { margin-top: 28px; padding: 22px 18px; border-radius: 20px; background: var(--navy); color: var(--cream); }
+footer .serif { font-size: 23px; line-height: 1.2; }
+footer p { color: rgba(242,232,213,.78); font-size: 15.5px; margin-top: 8px; }
+footer .btns { margin-top: 16px; flex-wrap: wrap; }
+footer .btn, footer .btn.ghost { flex: 1 1 100%; }
+footer .btn { background: var(--cream); color: var(--navy); }
+footer .btn.ghost { background: transparent; color: var(--cream); border-color: rgba(242,232,213,.3); }
+footer .ig { color: var(--cream); text-decoration: none; border-bottom: 1px solid #E0324B; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 12px); opacity: 0;
+         background: var(--navy); color: var(--cream); padding: 10px 16px; border-radius: 999px; font-size: 15px; pointer-events: none;
+         transition: opacity 180ms ease, transform 180ms ease; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) {
+  .btn, .toast { transition: opacity 150ms ease; }
+  .btn:active { transform: none; }
+  .toast, .toast.on { transform: translate(-50%, 0); }
+}
+.back-guide { display:inline-flex; align-items:center; gap:.45em; min-height:44px; margin:0 0 .45em; color:inherit; font:600 .95rem/1.25 system-ui,sans-serif; text-decoration:underline; text-underline-offset:.22em; }
+.back-guide:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+header:has(.back-guide) { padding-top:12px; }
+footer .back-guide { margin:.4em 0 0; color:inherit; }
+.one { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: var(--navy); color: var(--cream); font-family: "Young Serif", Georgia, serif; font-size: 18px; line-height: 1.4; }
+.why { color: var(--soft); font-size: 15.5px; margin-top: 8px; }
+.step { display: flex; gap: 12px; margin-top: 12px; }
+.step b { font-family: "Young Serif", serif; font-weight: 400; color: var(--red); flex: 0 0 auto; }
+.prompt.code { font: 15px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back-guide" href="/#rehber-claude-code-ilk-adim"><span aria-hidden="true">←</span> Rehberlere dön</a>
+    <div class="kicker">Videodaki rehber</div>
+    <h1>Claude Code'a ilk adım</h1>
+    <p>Normal Claude'la konuşursun, cevabı kopyalayıp işi kendin yaparsın. Claude Code'a ise bilgisayarından bir klasör verirsin: dosyaları kendisi okur, düzenler, işi bitirip sana gösterir.</p>
+    <p>Yazılımcı olman gerekmiyor. Aşağıda terminal açmadan kurulumu ve ilk deneyebileceğin beş promptu bulacaksın.</p>
+  </header>
+
+  <section class="tool">
+    <h2>Kur ve bir klasör seç</h2>
+    <div class="step"><b>1</b><span>Claude'un masaüstü uygulamasını indirip kur.</span></div>
+    <div class="btns">
+      <a class="btn" href="https://claude.ai/claude-code/desktop-download?platform=mac">Mac için indir</a>
+      <a class="btn ghost" href="https://claude.ai/claude-code/desktop-download?platform=win-x64">Windows</a>
+    </div>
+    <div class="step"><b>2</b><span>Uygulamayı aç ve Claude hesabınla giriş yap. Claude Code ücretli planlarda var (Pro ve üstü), ücretsiz planda çalışmıyor.</span></div>
+    <div class="step"><b>3</b><span>Üstteki <b style="color:inherit;font-family:inherit">Code</b> sekmesine geç.</span></div>
+    <div class="step"><b>4</b><span>Yazı kutusunun altındaki satırda klasör düğmesine bas ve çalışacağı klasörü seç. İlk mesajından önce seçmen gerekiyor.</span></div>
+  </section>
+
+  <section class="tool">
+    <h2>İzinler: neyi sormadan yapar?</h2>
+    <p>Seçtiğin klasördeki dosyaları okumak için izin istemez. Değiştirmek ya da komut çalıştırmak ise seçtiğin moda bağlı.</p>
+    <div class="try"><b>MANUAL (BAŞLANGIÇ İÇİN)</b>Bir dosyayı değiştirmeden ya da komut çalıştırmadan önce sorar. Değişikliği önce gösterir, sen onaylarsın ya da reddedersin.</div>
+    <div class="try"><b>PLAN</b>Hiçbir şeyi değiştirmeden önce ne yapacağını plan olarak çıkarır. Büyük işlerde güzel bir ilk adım.</div>
+    <div class="try"><b>AUTO</b>Daha az sorar, daha hızlı ilerler. Neye dokunduğuna alışana kadar Manual'da kal.</div>
+    <p>İlk mesajından önce mod seçicide hangisinin seçili olduğuna bak.</p>
+  </section>
+
+  <section class="tool">
+    <h2>İlk deneyebileceğin 5 prompt</h2>
+    <p>Kolaydan zora sıraladım. İlk denemeyi önemsiz dosyaların olduğu bir klasörde yap.</p>
+
+    <div class="try"><b>1. KLASÖRÜ TANI</b>Hiçbir şeye dokunmadan ne yapabildiğini görürsün.</div>
+    <div class="prompt" id="p1">Bu klasörde ne var, bana sade Türkçe özetle. Hiçbir dosyayı değiştirme.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="p1">Kopyala</button></div>
+
+    <div class="try"><b>2. İNDİRİLENLER'İ TOPLA</b>Videodaki deneme.</div>
+    <div class="prompt" id="p2">Bu klasördeki dosyaları türüne göre alt klasörlere ayır. Önce planı göster, ben onaylamadan hiçbir şeyi taşıma.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="p2">Kopyala</button></div>
+
+    <div class="try"><b>3. FOTOĞRAFLARA DÜZGÜN AD VER</b>"IMG_4823" yerine tarihli adlar.</div>
+    <div class="prompt" id="p3">Bu klasördeki fotoğrafları çekildikleri tarihe göre yeniden adlandır (2026-11-27_01 gibi). Önce üç örnek göster, onaylarsam hepsine uygula.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="p3">Kopyala</button></div>
+
+    <div class="try"><b>4. FATURALARDAN TABLO</b>PDF faturaları tek tek açmana gerek kalmaz.</div>
+    <div class="prompt" id="p4">Bu klasördeki PDF faturaları oku. Tarih, firma ve tutarı Excel'de açılabilen bir tabloya yaz. Okuyamadığın dosya olursa listele.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="p4">Kopyala</button></div>
+
+    <div class="try"><b>5. TEK SAYFALIK KİŞİSEL SİTE</b>İlk "bunu ben mi yaptım" anı.</div>
+    <div class="prompt" id="p5">Benim için tek sayfalık sade bir kişisel site yap: adım, ne iş yaptığım ve iletişim bilgim olsun. Önce bana üç soru sor, sonra yap. Bitince tarayıcıda nasıl açacağımı söyle.</div>
+    <div class="btns"><button class="btn" type="button" data-copy="p5">Kopyala</button></div>
+  </section>
+
+  <section class="tool">
+    <h2>İki alışkanlık</h2>
+    <div class="step"><b>1</b><span>Büyük bir işte "önce planı göster" de. Planı okuyup onaylamak, yanlış yapılmış işi geri almaktan çok daha kolay.</span></div>
+    <div class="step"><b>2</b><span>"Bitti" dediğinde sonucu kendin aç ve bak. Dosya gerçekten orada mı, tablo doğru mu, site açılıyor mu?</span></div>
+    <div class="try"><b>BİR SONRAKİ ADIM</b>Kendini her seferinde baştan anlatmamak için kural dosyası yaz. Claude Code'da bu dosyanın adı CLAUDE.md. Şablon <a href="/kural-dosyasi/" style="color:inherit">kural dosyası rehberinde</a>.</div>
+  </section>
+
+  <footer>
+    <div class="serif">Claude Code'u merak eden bir arkadaşına gönder.</div>
+    <p>Yapay zekânın suyunu sıkıyoruz: her gün bir araç, bir ayar ya da bir kısa yol paylaşıyorum. Takipte kal: <a class="ig" href="https://www.instagram.com/itskeremozdemir/">@itskeremozdemir</a></p>
+    <div class="btns">
+      <button class="btn" type="button" id="share">Bu sayfayı gönder</button>
+      <a class="btn ghost" href="/#rehber-claude-code-ilk-adim">Rehberlere dön</a>
+    </div>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toast = document.getElementById('toast');
+let t;
+function say(msg) { toast.textContent = msg; toast.classList.add('on'); clearTimeout(t); t = setTimeout(() => toast.classList.remove('on'), 1800); }
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); say('Kopyalandı'); }
+  catch (e) { prompt('Kopyala:', text); }
+}
+document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => copy(document.getElementById(b.dataset.copy).innerText.trim())));
+document.getElementById('share').addEventListener('click', async () => {
+  const url = 'https://keremozdemir12.github.io/claude-code-ilk-adim/';
+  if (navigator.share) {
+    try { await navigator.share({ title: "Claude Code'a ilk adım", url }); } catch (e) {}
+  } else { copy(url); }
+});
+</script>
+</body>
+</html>
